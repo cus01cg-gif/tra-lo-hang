@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tra lô hàng – Check giá supplier nào?</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1c2433;--mute:#667085;--line:#e4e7ee;--blue:#0b6bcb;--bluebg:#e6f1fd;--green:#16774a;--greenbg:#d6f5e3;--warn:#a65b00;--warnbg:#fff3dc;--red:#d93025}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#101a33;color:#fff;padding:14px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}h1{font-size:18px;margin:0}header small{color:#9fb0d6}
+main{max-width:1100px;margin:0 auto;padding:18px}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff;color:var(--ink)}input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);border-color:transparent}
+label{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-bottom:3px}
+.btn{padding:9px 16px;border-radius:9px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;color:var(--ink)}.btn.p{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:600}.btn.d{color:var(--red)}.btn:disabled{opacity:.5;cursor:default}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:12px;padding:14px 16px;margin-bottom:10px}.card.no{border-left-color:var(--red);opacity:.8}
+.card h3{margin:0 0 6px;font-size:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--bluebg);color:var(--blue)}.chip.ok{background:var(--greenbg);color:var(--green)}.chip.w{background:var(--warnbg);color:var(--warn)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:5px 0}.meta{color:var(--mute);font-size:13px}
+.empty{padding:30px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:12px;background:#fff}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}th{background:#24305a;color:#fff;text-align:left;padding:8px;white-space:nowrap}td{padding:7px 8px;border-top:1px solid var(--line);vertical-align:top}
+nav{display:flex;gap:8px;margin-left:auto}nav button{border:0;padding:9px 18px;border-radius:999px;font-weight:600;cursor:pointer;background:#24305a;color:#c9d4f0}nav button[aria-selected=true]{background:var(--blue);color:#fff}
+.days{display:flex;gap:10px;flex-wrap:wrap}.days label{display:flex;gap:4px;align-items:center;margin:0;font-size:13px}.days input{width:auto}
+#status{color:var(--warn);font-size:13px;margin-bottom:10px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div><h1>✈ TRA LÔ HÀNG</h1><small>Nhập detail lô hàng → biết nên check giá supplier nào</small></div>
+<nav><button id="t0" aria-selected="true">📋 Tải theo line &amp; dest</button><button id="t1" aria-selected="false">🔎 Tra lô hàng</button><button id="t2" aria-selected="false">🗂 Dữ liệu tuyến</button></nav></header>
+<main>
+<div id="status" role="status">Đang tải dữ liệu…</div>
+<section id="s0"><div class="meta" style="margin-bottom:8px">Ô = supplier có tải line đó đến dest đó. <b>In đậm</b> = có BSA. ⚠ = cần xác nhận.</div><div class="tw" id="mx"></div></section>
+<section id="s1" hidden>
+<div class="box">
+<label for="quick">Dán nhanh detail (ví dụ cách gõ: SGN-FRA GW 850 CW 1200)</label>
+<div class="acts" style="flex-wrap:nowrap;margin-bottom:12px"><input id="quick"><button class="btn" id="fill">Điền</button></div>
+<form id="q">
+<div class="g"><div><label for="o">Origin *</label><input id="o" maxlength="3" placeholder="SGN" required></div><div><label for="d">Dest *</label><input id="d" maxlength="3" placeholder="FRA" required></div><div><label for="gw">GW (kg) *</label><input id="gw" type="number" min="0" step="any" required></div><div><label for="cw">CW (kg)</label><input id="cw" type="number" min="0" step="any" placeholder="tự tính nếu có CBM"></div></div>
+<div class="g"><div><label for="cbm">CBM</label><input id="cbm" type="number" min="0" step="any"></div><div><label for="h">Chiều cao kiện max (cm)</label><input id="h" type="number" min="0"></div><div><label for="com">Loại hàng</label><select id="com"></select></div></div>
+<div class="acts"><button class="btn p">Tìm supplier</button><button class="btn" type="reset">Xóa</button></div>
+</form></div>
+<div id="res" aria-live="polite"></div>
+</section>
+<section id="s2" hidden>
+<div class="acts box"><input id="find" placeholder="Tìm supplier, airline, dest…" style="flex:1;min-width:200px;width:auto" aria-label="Tìm"><button class="btn p" id="add">+ Thêm tuyến</button><button class="btn p" id="publish">☁ Lưu lên web</button><button class="btn" id="forget">Quên mã</button><button class="btn" id="export">⬇ Tải data.json</button><button class="btn" id="discard">Bỏ bản nháp</button></div>
+<form id="f" class="box" hidden>
+<div class="g"><div><label>Supplier *<input name="supplier" required></label></div><div><label>Quan hệ<select name="role"><option value="">Supplier</option><option>Supplier + Customer</option><option>Coload</option></select></label></div><div><label>Airline<input name="airline" placeholder="VD: mã 2 ký tự"></label></div><div><label>Origin (cách nhau dấu phẩy, trống = chưa rõ)<input name="origin"></label></div><div><label>Dest / khu vực * (FRA, CDG hoặc EU, US, ASIA, ME, AU, ALL)<input name="dest"></label></div></div>
+<div class="g"><div><label>Mức mạnh<select name="level"><option value="">Chưa đánh giá</option><option value="3">Thế mạnh</option><option value="2" selected>Khá</option><option value="1">Có làm</option></select></label></div><div><label>Mạnh từ mốc (kg)<input name="minKg" type="number" min="0"></label></div><div><label>Kiểu hàng mạnh<select name="density"><option value="">Chưa rõ / mọi loại</option><option value="heavy">Hàng nặng</option><option value="volume">Hàng volume (nhẹ)</option></select></label></div><div><label>Chiều cao kiện max (cm)<input name="maxH" type="number" min="0"></label></div></div>
+<div class="g"><div><label>Giờ đi (ETD)<input name="etdT" type="time"></label></div><div><label>Giờ đến (ETA)<input name="etaT" type="time"></label></div><div><label>Đến sau ngày đi<select name="arr"><option value="">Chưa rõ</option><option value="0">Cùng ngày</option><option value="1">+1 ngày</option><option value="2">+2 ngày</option><option value="3">+3 ngày</option><option value="4">+4 ngày</option><option value="5">+5 ngày</option></select></label></div><div><label>Transit time (giờ)<input name="tt" type="number" min="0" step="any"></label></div></div>
+<div class="g"><div><label>Transit qua<input name="transit" placeholder="Bay thẳng / via …"></label></div><div><label>Loại máy bay<select name="craft"><option value="">Chưa rõ</option><option>PAX</option><option>Freighter</option><option>PAX + Freighter</option></select></label></div><div><label>Hiệu lực đến<input name="validTo" type="date"></label></div></div>
+<label>Ngày đi trong tuần (không chọn = chưa rõ)</label><div class="days" id="days"></div>
+<div class="g" style="margin-top:10px"><div><label>Tải (VD: 6 tons/tuần)<input name="cap"></label></div><div><label>Cần xác nhận (hiện cảnh báo khi tra)<input name="alert"></label></div></div>
+<label>Hàng KHÔNG nhận</label><div class="days" id="nos"></div>
+<div class="g" style="margin-top:10px"><div><label>Ghi chú<textarea name="note" rows="2"></textarea></label></div><div><label>Nguồn tài liệu<textarea name="source" rows="2"></textarea></label></div></div>
+<div class="acts"><button class="btn p" id="save">Lưu</button><button class="btn" type="button" id="cancel">Hủy</button><button class="btn d" type="button" id="del">Xóa tuyến</button></div>
+</form>
+<div class="tw" id="list"></div>
+</section>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const COM={dg:"DG",batt:"Pin / battery",per:"Perishable",val:"Hàng giá trị cao",over:"Hàng quá khổ"};
+const DAY=["T2","T3","T4","T5","T6","T7","CN"];
+const REG={EU:"FRA CDG AMS LHR LGG LUX MXP FCO MAD BCN BRU VIE ZRH MUC CPH ARN OSL HEL WAW PRG BUD LEJ HHN MAN DUB LIS ATH",US:"LAX JFK ORD SFO ATL DFW MIA IAH SEA BOS EWR IAD CVG ANC DEN PHX",CA:"YYZ YVR YUL YYC",ASIA:"ICN NRT HND KIX NGO PVG PEK PKX CAN SZX HKG TPE SIN BKK KUL CGK MNL DEL BOM MAA BLR DAC CMB PNH RGN HAN SGN DAD",ME:"DXB DWC DOH AUH RUH JED DMM KWI BAH MCT AMM TLV IST",AU:"SYD MEL BNE PER ADL AKL CHC"};
+let lanes=[],col=null,editing=null,searched=false;
+$("com").innerHTML='<option value="">General cargo</option>'+Object.entries(COM).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+$("days").innerHTML=DAY.map((d,i)=>`<label><input type="checkbox" value="${i+1}">${d}</label>`).join("");
+$("nos").innerHTML=Object.entries(COM).map(([k,v])=>`<label><input type="checkbox" value="${k}">${v}</label>`).join("");
+const codes=s=>String(s||"").toUpperCase().split(/[^A-Z]+/).filter(Boolean);
+function tab(n){[0,1,2].forEach(i=>{$("s"+i).hidden=i!==n;$("t"+i).setAttribute("aria-selected",i===n)})}
+$("t0").onclick=()=>tab(0);$("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);
+$("fill").onclick=()=>{const s=$("quick").value.toUpperCase();let m=s.match(/\b([A-Z]{3})\s*(?:-|–|>|→|\/| TO )\s*([A-Z]{3})\b/);if(m){$("o").value=m[1];$("d").value=m[2]}
+const num=re=>{const x=s.match(re);return x?x[1].replace(",","."):""};
+[["gw",/GW\s*[:=]?\s*([\d.,]+)/],["cw",/CW\s*[:=]?\s*([\d.,]+)/],["cbm",/([\d.,]+)\s*CBM/]].forEach(([i,re])=>{const v=num(re).replace(/\.(?=\d{3}\b)/g,"");if(v)$(i).value=v})};
+$("quick").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("fill").click()}};
+function match(l,q){
+ const dest=codes(l.dest),org=codes(l.origin);
+ const exact=dest.includes(q.d),region=dest.find(x=>REG[x]&&REG[x].split(" ").includes(q.d));
+ const any=dest.includes("ALL");if(!exact&&!region&&!any)return null;if(org.length&&!org.includes(q.o))return null;
+ let score=(+l.level||2)*30+(exact?25:region?8:4),good=[],warn=[],block=[];
+ good.push(exact?"Có dest "+q.d:region?"Theo khu vực "+region:"Mọi điểm đến");
+ if(l.alert){score-=10;warn.push(l.alert)}
+ if(l.level==3)good.push("Thế mạnh");
+ if(/BSA/i.test(l.cap||"")){score+=15;good.push("Có tải BSA")}
+ if(org.length)score+=5;
+ if(+l.minKg){if(q.cw>=+l.minKg){score+=15;good.push("Hợp mốc từ "+l.minKg+" kg")}else{score-=15;warn.push("Mạnh từ "+l.minKg+" kg, lô này thấp hơn")}}
+ if(l.density){if(l.density===q.density){score+=15;good.push(q.density==="heavy"?"Hợp hàng nặng":"Hợp hàng volume")}else if(q.density){score-=8;warn.push(l.density==="heavy"?"Mạnh hàng nặng":"Mạnh hàng volume")}}
+ if(q.com&&(l.no||[]).includes(q.com))block.push("Không nhận "+COM[q.com]);
+ if(q.h&&+l.maxH){if(q.h>+l.maxH)block.push("Kiện cao "+q.h+" cm, giới hạn "+l.maxH+" cm")}else if(q.h)warn.push("Chưa rõ giới hạn chiều cao");
+ const today=new Date().toLocaleDateString("en-CA");if(l.validTo&&l.validTo<today){score-=12;warn.push("Dữ liệu hết hiệu lực "+l.validTo)}
+ return{l,score,good,warn,block};
+}
+const has=v=>v!==undefined&&v!=="";
+const wd=ds=>ds.map(d=>DAY[d-1]).join(" ");
+const addDay=(s,n)=>{const x=new Date(s+"T00:00Z");x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+const weekday=s=>new Date(s+"T00:00Z").getUTCDay()||7;
+const fmt=s=>DAY[weekday(s)-1]+" "+s.slice(8)+"/"+s.slice(5,7);
+const nextDep=(l,from)=>{for(let i=0;i<7;i++){const x=addDay(from,i);if((l.days||[]).includes(weekday(x)))return x}return""};
+function times(l,dep){const ds=l.days||[],a=has(l.arr)?+l.arr:null;
+ const go=dep?fmt(dep):wd(ds),to=a===null?"":dep?fmt(addDay(dep,a)):wd(ds.map(d=>(d-1+a)%7+1));
+ return{go:[go,l.etdT].filter(Boolean).join(" · "),to:[to||(a===null?"":a?"+"+a+" ngày":"Cùng ngày"),l.etaT].filter(Boolean).join(" · "),tt:has(l.tt)?l.tt+" giờ":""}}
+const sched=l=>{const t=times(l);return[t.go&&"Đi: "+t.go,t.to&&"Đến: "+t.to,t.tt&&"Transit time: "+t.tt,l.transit,l.craft].filter(Boolean).join(" · ")};
+const info=(l,dep)=>{const t=times(l,dep),u="Chưa rõ";return`<div class="g" style="margin:8px 0 4px">${[["Tải",l.cap],["Ngày đi",t.go],["Ngày đến",t.to],["Transit time",t.tt],["Transit qua",l.transit],["Máy bay",l.craft]].map(([k,v])=>`<div><label>${k}</label>${esc(v||u)}</div>`).join("")}</div>`};
+function search(){
+ if(!searched)return;
+ const v=i=>$(i).value.trim(),gw=+v("gw"),vol=+v("cbm")*167;
+ const cw=+v("cw")||Math.ceil(Math.max(gw,vol));
+ const q={o:v("o").toUpperCase(),d:v("d").toUpperCase(),gw,cw,h:+v("h"),com:v("com"),density:cw>gw*1.15?"volume":gw?"heavy":""};
+ const all=lanes.map(l=>match(l,q)).filter(Boolean).sort((a,b)=>(a.block.length>0)-(b.block.length>0)||b.score-a.score);
+ let h=`<div class="box"><b>${esc(q.o)} → ${esc(q.d)}</b> · GW ${gw} kg · CW ${cw} kg${v("cw")?"":" (tự tính, 1 CBM = 167 kg)"} · ${q.density==="volume"?"Hàng volume":"Hàng nặng"}</div>`;
+ if(!all.length)h+=`<div class="empty">Chưa có dữ liệu nào khớp ${esc(q.o)} → ${esc(q.d)}.<br>Thêm tuyến ở tab “Dữ liệu tuyến”.</div>`;
+ let n=0;
+ h+=all.map(r=>{const l=r.l;return`<div class="card ${r.block.length?"no":""}"><h3>${r.block.length?"⛔":"#"+(++n)} ${esc(l.supplier)} ${l.airline?`<span class="chip">${esc(l.airline)}</span>`:""}${l.role?`<span class="chip w">${esc(l.role)}</span>`:""}</h3><div class="chips">${r.block.map(x=>`<span class="chip w">⛔ ${esc(x)}</span>`).join("")}${r.good.map(x=>`<span class="chip ok">✓ ${esc(x)}</span>`).join("")}${r.warn.map(x=>`<span class="chip w">! ${esc(x)}</span>`).join("")}</div><div style="font-size:15px;margin:6px 0"><b>Line:</b> ${esc(l.airline||"chưa rõ")} &nbsp; <b>Dest:</b> ${esc(l.dest)} &nbsp; <b>Tải:</b> ${esc(l.cap||"chưa rõ")}</div>${sched(l)?`<details class="meta"><summary>Chi tiết lịch / transit</summary>${esc(sched(l))}</details>`:""}${l.note?`<div class="meta">📝 ${esc(l.note)}</div>`:""}${l.source?`<div class="meta">Nguồn: ${esc(l.source)}</div>`:""}</div>`}).join("");
+ $("res").innerHTML=h;
+}
+$("q").onsubmit=e=>{e.preventDefault();searched=true;search()};
+$("q").onreset=()=>{searched=false;$("res").innerHTML="";$("quick").value=""};
+function matrix(){
+ const rows=lanes.filter(l=>codes(l.dest).length&&l.airline),al=[...new Set(rows.map(l=>l.airline.toUpperCase()))].sort(),ds=[...new Set(rows.flatMap(l=>codes(l.dest)))].sort((a,b)=>(a==="ALL")-(b==="ALL")||a.localeCompare(b));
+ $("mx").innerHTML=rows.length?`<table><tr><th>Dest / Line</th>${al.map(a=>`<th>${esc(a)}</th>`).join("")}</tr>${ds.map(d=>`<tr><td><b>${d==="ALL"?"Mọi dest":esc(d)}</b></td>${al.map(a=>`<td>${rows.filter(l=>l.airline.toUpperCase()===a&&codes(l.dest).includes(d)).map(l=>{const n=(l.alert?"⚠ ":"")+esc(l.supplier);return`<div>${/BSA/i.test(l.cap||"")?`<b>${n}</b>`:n}</div>`}).join("")}</td>`).join("")}</tr>`).join("")}</table>`:'<div class="empty">Chưa có dữ liệu.</div>';
+}
+function list(){
+ const k=$("find").value.toLowerCase();
+ const r=lanes.filter(l=>[l.supplier,l.role,l.airline,l.origin,l.dest,l.cap,l.alert,l.note].join(" ").toLowerCase().includes(k)).sort((a,b)=>String(a.supplier).localeCompare(String(b.supplier)));
+ $("list").innerHTML=r.length?`<table><tr><th>Supplier</th><th>Airline</th><th>Origin → Dest</th><th>Tải</th><th>Mức</th><th>Ghi chú</th><th></th></tr>${r.map(l=>`<tr><td><b>${esc(l.supplier)}</b><div class="meta">${esc(l.role)}</div></td><td>${esc(l.airline)}</td><td>${esc(l.origin||"?")} → ${esc(l.dest||"chưa rõ")}</td><td>${esc(l.cap||"chưa rõ")}</td><td>${["","Có làm","Khá","Thế mạnh"][+l.level]||"Chưa đánh giá"}</td><td>${esc([l.alert&&"⚠ "+l.alert,l.note].filter(Boolean).join(" · "))}</td><td><button class="btn" data-id="${esc(l.id)}">Sửa</button></td></tr>`).join("")}</table>`:`<div class="empty">${lanes.length?"Không tìm thấy.":"Chưa có dữ liệu. Bấm “+ Thêm tuyến”."}</div>`;
+}
+$("find").oninput=list;
+function open(l){editing=l?l.id:null;const f=$("f");f.reset();f.hidden=false;
+ if(l){["supplier","role","airline","origin","dest","level","minKg","density","maxH","cap","alert","etdT","etaT","arr","tt","transit","craft","validTo","note","source"].forEach(k=>f.elements[k].value=l[k]??(k==="level"?"2":""));
+ $("days").querySelectorAll("input").forEach(c=>c.checked=(l.days||[]).includes(+c.value));$("nos").querySelectorAll("input").forEach(c=>c.checked=(l.no||[]).includes(c.value))}
+ $("del").hidden=!l;$("del").textContent="Xóa tuyến";f.scrollIntoView()}
+$("add").onclick=()=>open();$("cancel").onclick=()=>$("f").hidden=true;
+$("list").onclick=e=>{const id=e.target.dataset.id;if(id)open(lanes.find(l=>l.id===id))};
+const fail=e=>{$("status").hidden=false;$("status").textContent="Không lưu được ("+(e.code||"lỗi")+"). Dữ liệu chưa thay đổi."};
+$("f").onsubmit=async e=>{e.preventDefault();if(!col)return fail({code:"chưa kết nối dữ liệu"});
+ const d=Object.fromEntries(new FormData(e.target));
+ d.days=[...$("days").querySelectorAll(":checked")].map(c=>+c.value);d.no=[...$("nos").querySelectorAll(":checked")].map(c=>c.value);d.updated=new Date().toLocaleDateString("en-CA");
+ $("save").disabled=true;try{await(editing?col.doc(editing):col.doc()).set(d);$("f").hidden=true;$("status").hidden=true}catch(x){fail(x)}$("save").disabled=false};
+$("del").onclick=async()=>{const b=$("del");if(b.textContent==="Xóa tuyến"){b.textContent="Bấm lần nữa để xóa";return}try{await col.doc(editing).delete();$("f").hidden=true}catch(x){fail(x)}};
+list();matrix();
+const KEY="tra-lo-hang-draft";
+const draft=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
+function show(msg){$("status").hidden=!msg;$("status").textContent=msg||""}
+const NOTE="Đang xem bản nháp lưu trên máy này. Người khác chưa thấy: vào tab “Dữ liệu tuyến” và bấm “Lưu lên web”.";
+const API="https://api.github.com/repos/cus01cg-gif/tra-lo-hang/contents/data.json",TK="tra-lo-hang-token",BASE="tra-lo-hang-base";
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const enc=s=>{let b="";new TextEncoder().encode(s).forEach(c=>b+=String.fromCharCode(c));return btoa(b)};
+const dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,"")),c=>c.charCodeAt(0)));
+const same=v=>JSON.stringify(v);
+let saved=null;
+function refresh(){list();matrix();search()}
+function commit(next){if(!store.get(KEY)&&saved)localStorage.setItem(BASE,saved);localStorage.setItem(KEY,JSON.stringify(next));lanes=next;show(NOTE);refresh()}
+col={doc:id=>{const k=id||"l"+Date.now();return{set:async d=>commit([...lanes.filter(l=>l.id!==k),{...d,id:k}]),delete:async()=>commit(lanes.filter(l=>l.id!==k))}}};
+$("export").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(lanes,null,1)],{type:"application/json"}));a.download="data.json";a.click()};
+$("discard").onclick=()=>{if(!confirm("Bỏ mọi thay đổi chưa lưu lên web?"))return;store.del(KEY);store.del(BASE);location.reload()};
+$("forget").onclick=()=>{store.del(TK);alert("Đã xóa mã khỏi trình duyệt này.")};
+$("publish").onclick=async()=>{
+ if(!draft())return alert("Chưa có thay đổi nào để lưu.");
+ const t=store.get(TK)||(prompt("Dán mã GitHub (token) của bạn. Mã chỉ lưu trên trình duyệt này.")||"").trim();if(!t)return;
+ const head={Authorization:"Bearer "+t,Accept:"application/vnd.github+json"},btn=$("publish");btn.disabled=true;
+ try{
+  let r=await fetch(API+"?ref=main",{headers:head,cache:"no-store"});if(!r.ok)throw r.status;
+  const cur=await r.json(),remote=same(JSON.parse(dec(cur.content))),base=store.get(BASE);
+  if(remote!==base&&!confirm("Dữ liệu trên web có thể đã được sửa ở nơi khác. Ghi đè bằng bản trên máy này?"))return;
+  r=await fetch(API,{method:"PUT",headers:head,body:JSON.stringify({message:"Cập nhật dữ liệu tuyến",content:enc(JSON.stringify(lanes,null,1)),sha:cur.sha,branch:"main"})});if(!r.ok)throw r.status;
+  localStorage.setItem(TK,t);saved=same(lanes);store.del(KEY);store.del(BASE);show("Đã lưu. Người khác sẽ thấy sau khoảng 1–2 phút.");
+ }catch(e){if(e===401)store.del(TK);show("Không lưu lên web được ("+(typeof e==="number"?"mã lỗi "+e:"lỗi kết nối")+"). Bản nháp vẫn còn. Lỗi 401, 403 hoặc 404: kiểm tra mã và quyền ghi.")}
+ finally{btn.disabled=false}
+};
+(async()=>{const d=draft();if(d){lanes=d;show(NOTE);return refresh()}
+ try{const t=store.get(TK);let r;
+  if(t)r=await fetch(API+"?ref=main",{headers:{Authorization:"Bearer "+t,Accept:"application/vnd.github.raw+json"},cache:"no-store"}).catch(()=>null);
+  if(!r||!r.ok)r=await fetch("data.json",{cache:"no-store"});
+  if(!r.ok)throw 0;lanes=await r.json();saved=same(lanes);show("");refresh()}catch(e){show("Không tải được data.json. Kiểm tra file này đã nằm cùng chỗ với index.html.")}})();
+</script>
+</body></html>
