@@ -40,7 +40,7 @@ nav{display:flex;gap:8px;margin-left:auto}nav button{border:0;padding:9px 18px;b
 <div id="res" aria-live="polite"></div>
 </section>
 <section id="s2" hidden>
-<div class="acts box"><input id="find" placeholder="Tìm supplier, airline, dest…" style="flex:1;min-width:200px;width:auto" aria-label="Tìm"><button class="btn p" id="add">+ Thêm tuyến</button><button class="btn p" id="publish">☁ Lưu lên web</button><button class="btn" id="setpw" hidden>🔑 Đặt mật khẩu</button><button class="btn" id="forget">Khóa lại</button><button class="btn" id="export">⬇ Tải data.json</button><button class="btn" id="discard">Bỏ bản nháp</button></div>
+<div class="acts box"><input id="find" placeholder="Tìm supplier, airline, dest…" style="flex:1;min-width:200px;width:auto" aria-label="Tìm"><button class="btn p" id="add">+ Thêm tuyến</button><button class="btn p" id="publish" hidden>↻ Thử lưu lại</button><button class="btn" id="setpw" hidden>🔑 Đặt mật khẩu</button><button class="btn" id="forget">Khóa lại</button><button class="btn" id="export">⬇ Tải data.json</button><button class="btn" id="discard">Bỏ bản nháp</button></div>
 <form id="f" class="box" hidden>
 <div class="g"><div><label>Supplier *<input name="supplier" required></label></div><div><label>Mô hình<input name="role" placeholder="VD: Supplier + Customer, Coload"></label></div><div><label>Airline<input name="airline" placeholder="VD: mã 2 ký tự"></label></div><div><label>Origin (cách nhau dấu phẩy, trống = chưa rõ)<input name="origin"></label></div><div><label>Dest / khu vực * (FRA, CDG hoặc EU, US, ASIA, ME, AU, ALL)<input name="dest"></label></div></div>
 <div class="g"><div><label>Mức mạnh<select name="level"><option value="">Chưa đánh giá</option><option value="3">Thế mạnh</option><option value="2" selected>Khá</option><option value="1">Có làm</option></select></label></div><div><label>Mạnh từ mốc (kg)<input name="minKg" type="number" min="0"></label></div><div><label>Kiểu hàng mạnh<select name="density"><option value="">Chưa rõ / mọi loại</option><option value="heavy">Hàng nặng</option><option value="volume">Hàng volume (nhẹ)</option></select></label></div><div><label>Chiều cao kiện max (cm)<input name="maxH" type="number" min="0"></label></div></div>
@@ -135,13 +135,13 @@ const fail=e=>{$("status").hidden=false;$("status").textContent="Không lưu đ�
 $("f").onsubmit=async e=>{e.preventDefault();if(!col)return fail({code:"chưa kết nối dữ liệu"});
  const d=Object.fromEntries(new FormData(e.target));
  d.days=[...$("days").querySelectorAll(":checked")].map(c=>+c.value);d.no=[...$("nos").querySelectorAll(":checked")].map(c=>c.value);d.updated=new Date().toLocaleDateString("en-CA");
- $("save").disabled=true;try{await(editing?col.doc(editing):col.doc()).set(d);$("f").hidden=true;$("status").hidden=true}catch(x){fail(x)}$("save").disabled=false};
+ $("save").disabled=true;try{await(editing?col.doc(editing):col.doc()).set(d);$("f").hidden=true}catch(x){fail(x)}$("save").disabled=false};
 $("del").onclick=async()=>{const b=$("del");if(b.textContent==="Xóa tuyến"){b.textContent="Bấm lần nữa để xóa";return}try{await col.doc(editing).delete();$("f").hidden=true}catch(x){fail(x)}};
 list();matrix();
 const KEY="tra-lo-hang-draft";
 const draft=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
-function show(msg){$("status").hidden=!msg;$("status").textContent=msg||""}
-const NOTE="Đang xem bản nháp lưu trên máy này. Người khác chưa thấy: vào tab “Dữ liệu tuyến” và bấm “Lưu lên web”.";
+function show(msg){$("publish").hidden=!localStorage.getItem(KEY);$("status").hidden=!msg;$("status").textContent=msg||""}
+const NOTE="Đang xem bản nháp lưu trên máy này. Người khác chưa thấy: vào tab “Dữ liệu tuyến” và bấm “Thử lưu lại”.";
 const API="https://api.github.com/repos/cus01cg-gif/tra-lo-hang/contents/data.json",TK="tra-lo-hang-token",BASE="tra-lo-hang-base";
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const enc=s=>{let b="";new TextEncoder().encode(s).forEach(c=>b+=String.fromCharCode(c));return btoa(b)};
@@ -155,14 +155,14 @@ const lock=async()=>{const r=await fetch("key.json",{cache:"no-store"});if(r.sta
 async function unlock(){
  const own=store.get(TK)||opened;if(own)return own;
  try{const k=await lock();
-  if(!k)return(await ask("Chưa đặt mật khẩu. Chủ web dán mã GitHub (token):"))||null;
+  if(!k){opened=(await ask("Chủ web dán mã GitHub (token):"))||null;if(opened)localStorage.setItem(TK,opened);return opened}
   const pw=await ask("Nhập mật khẩu để chỉnh sửa:");if(!pw)return null;
   try{opened=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:un(k.iv)},await derive(pw,un(k.salt)),un(k.data)))}catch(e){alert("Sai mật khẩu.");return null}
   return opened;
  }catch(e){alert("Không kiểm tra được mật khẩu. Thử lại sau.");return null}
 }
 function refresh(){list();matrix();search()}
-function commit(next){if(!store.get(KEY)&&saved)localStorage.setItem(BASE,saved);localStorage.setItem(KEY,JSON.stringify(next));lanes=next;show(NOTE);refresh()}
+function commit(next){if(!store.get(KEY)&&saved)localStorage.setItem(BASE,saved);localStorage.setItem(KEY,JSON.stringify(next));lanes=next;show(NOTE);refresh();publish()}
 col={doc:id=>{const k=id||"l"+Date.now();return{set:async d=>commit([...lanes.filter(l=>l.id!==k),{...d,id:k}]),delete:async()=>commit(lanes.filter(l=>l.id!==k))}}};
 $("export").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(lanes,null,1)],{type:"application/json"}));a.download="data.json";a.click()};
 $("discard").onclick=()=>{if(!confirm("Bỏ mọi thay đổi chưa lưu lên web?"))return;store.del(KEY);store.del(BASE);location.reload()};
@@ -182,20 +182,24 @@ $("setpw").onclick=async()=>{
   localStorage.setItem(TK,t);alert("Đã đặt mật khẩu. Đợi 1–2 phút rồi người khác dùng được.");
  }catch(e){alert("Không đặt được mật khẩu ("+(typeof e==="number"?"mã lỗi "+e:"lỗi kết nối")+").")}
 };
-$("publish").onclick=async()=>{
- if(!draft())return alert("Chưa có thay đổi nào để lưu.");
- const t=await unlock();if(!t)return;
- const head={Authorization:"Bearer "+t,Accept:"application/vnd.github+json"},btn=$("publish");btn.disabled=true;
+let queue=Promise.resolve();
+function publish(){return queue=queue.then(push).catch(()=>{})}
+async function push(){
+ if(!draft())return;
+ const t=await unlock();if(!t)return show(NOTE);
+ const head={Authorization:"Bearer "+t,Accept:"application/vnd.github+json"},snap=lanes;
+ show("Đang lưu lên web…");
  try{
   let r=await fetch(API+"?ref=main",{headers:head,cache:"no-store"});if(!r.ok)throw r.status;
   const cur=await r.json(),remote=same(JSON.parse(dec(cur.content))),base=store.get(BASE);
-  if(remote!==base&&!confirm("Dữ liệu trên web có thể đã được sửa ở nơi khác. Ghi đè bằng bản trên máy này?"))return;
-  r=await fetch(API,{method:"PUT",headers:head,body:JSON.stringify({message:"Cập nhật dữ liệu tuyến",content:enc(JSON.stringify(lanes,null,1)),sha:cur.sha,branch:"main"})});if(!r.ok)throw r.status;
-  if(!opened)localStorage.setItem(TK,t);saved=same(lanes);store.del(KEY);store.del(BASE);show("Đã lưu. Người khác sẽ thấy sau khoảng 1–2 phút.");
- }catch(e){if(e===401)store.del(TK);show("Không lưu lên web được ("+(typeof e==="number"?"mã lỗi "+e:"lỗi kết nối")+"). Bản nháp vẫn còn. Lỗi 401, 403 hoặc 404: kiểm tra mã và quyền ghi.")}
- finally{btn.disabled=false}
-};
-(async()=>{const d=draft();if(d){lanes=d;show(NOTE);return refresh()}
+  if(remote!==base&&!confirm("Dữ liệu trên web có thể đã được sửa ở nơi khác. Ghi đè bằng bản trên máy này?"))return show(NOTE);
+  r=await fetch(API,{method:"PUT",headers:head,body:JSON.stringify({message:"Cập nhật dữ liệu tuyến",content:enc(JSON.stringify(snap,null,1)),sha:cur.sha,branch:"main"})});if(!r.ok)throw r.status;
+  saved=same(snap);if(lanes===snap){store.del(KEY);store.del(BASE)}else localStorage.setItem(BASE,saved);
+  show("Đã lưu lên web. Người khác sẽ thấy sau khoảng 1–2 phút.");
+ }catch(e){if(e===401){store.del(TK);opened=null}show("Không lưu lên web được ("+(typeof e==="number"?"mã lỗi "+e:"lỗi kết nối")+"). Thay đổi vẫn còn trên máy này, bấm “Thử lưu lại” ở tab “Dữ liệu tuyến”. Lỗi 401, 403 hoặc 404: kiểm tra mã và quyền ghi.")}
+}
+$("publish").onclick=publish;
+(async()=>{const d=draft();if(d){lanes=d;show(NOTE);refresh();if(store.get(TK))publish();return}
  try{const t=store.get(TK);let r;
   if(t)r=await fetch(API+"?ref=main",{headers:{Authorization:"Bearer "+t,Accept:"application/vnd.github.raw+json"},cache:"no-store"}).catch(()=>null);
   if(!r||!r.ok)r=await fetch("data.json",{cache:"no-store"});
