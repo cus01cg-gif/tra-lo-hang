@@ -40,7 +40,7 @@ nav{display:flex;gap:8px;margin-left:auto}nav button{border:0;padding:9px 18px;b
 <div id="res" aria-live="polite"></div>
 </section>
 <section id="s2" hidden>
-<div class="acts box"><input id="find" placeholder="Tìm supplier, airline, dest…" style="flex:1;min-width:200px;width:auto" aria-label="Tìm"><button class="btn p" id="add">+ Thêm tuyến</button><button class="btn" id="export">⬇ Tải data.json</button><button class="btn" id="discard">Bỏ bản nháp</button></div>
+<div class="acts box"><input id="find" placeholder="Tìm supplier, airline, dest…" style="flex:1;min-width:200px;width:auto" aria-label="Tìm"><button class="btn p" id="add">+ Thêm tuyến</button><button class="btn p" id="publish">☁ Lưu lên web</button><button class="btn" id="forget">Quên mã</button><button class="btn" id="export">⬇ Tải data.json</button><button class="btn" id="discard">Bỏ bản nháp</button></div>
 <form id="f" class="box" hidden>
 <div class="g"><div><label>Supplier *<input name="supplier" required></label></div><div><label>Quan hệ<select name="role"><option value="">Supplier</option><option>Supplier + Customer</option><option>Coload</option></select></label></div><div><label>Airline<input name="airline" placeholder="VD: mã 2 ký tự"></label></div><div><label>Origin (cách nhau dấu phẩy, trống = chưa rõ)<input name="origin"></label></div><div><label>Dest / khu vực * (FRA, CDG hoặc EU, US, ASIA, ME, AU, ALL)<input name="dest"></label></div></div>
 <div class="g"><div><label>Mức mạnh<select name="level"><option value="">Chưa đánh giá</option><option value="3">Thế mạnh</option><option value="2" selected>Khá</option><option value="1">Có làm</option></select></label></div><div><label>Mạnh từ mốc (kg)<input name="minKg" type="number" min="0"></label></div><div><label>Kiểu hàng mạnh<select name="density"><option value="">Chưa rõ / mọi loại</option><option value="heavy">Hàng nặng</option><option value="volume">Hàng volume (nhẹ)</option></select></label></div><div><label>Chiều cao kiện max (cm)<input name="maxH" type="number" min="0"></label></div></div>
@@ -140,13 +140,36 @@ list();matrix();
 const KEY="tra-lo-hang-draft";
 const draft=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
 function show(msg){$("status").hidden=!msg;$("status").textContent=msg||""}
-const NOTE="Đang xem bản nháp lưu trên máy này. Người khác chưa thấy: tải data.json ở tab “Dữ liệu tuyến” rồi upload lên GitHub.";
+const NOTE="Đang xem bản nháp lưu trên máy này. Người khác chưa thấy: vào tab “Dữ liệu tuyến” và bấm “Lưu lên web”.";
+const API="https://api.github.com/repos/cus01cg-gif/tra-lo-hang/contents/data.json",TK="tra-lo-hang-token",BASE="tra-lo-hang-base";
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const enc=s=>{let b="";new TextEncoder().encode(s).forEach(c=>b+=String.fromCharCode(c));return btoa(b)};
+const dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,"")),c=>c.charCodeAt(0)));
+const same=v=>JSON.stringify(v);
+let saved=null;
 function refresh(){list();matrix();search()}
-function commit(next){localStorage.setItem(KEY,JSON.stringify(next));lanes=next;show(NOTE);refresh()}
+function commit(next){if(!store.get(KEY)&&saved)localStorage.setItem(BASE,saved);localStorage.setItem(KEY,JSON.stringify(next));lanes=next;show(NOTE);refresh()}
 col={doc:id=>{const k=id||"l"+Date.now();return{set:async d=>commit([...lanes.filter(l=>l.id!==k),{...d,id:k}]),delete:async()=>commit(lanes.filter(l=>l.id!==k))}}};
 $("export").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(lanes,null,1)],{type:"application/json"}));a.download="data.json";a.click()};
-$("discard").onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
+$("discard").onclick=()=>{if(!confirm("Bỏ mọi thay đổi chưa lưu lên web?"))return;store.del(KEY);store.del(BASE);location.reload()};
+$("forget").onclick=()=>{store.del(TK);alert("Đã xóa mã khỏi trình duyệt này.")};
+$("publish").onclick=async()=>{
+ if(!draft())return alert("Chưa có thay đổi nào để lưu.");
+ const t=store.get(TK)||(prompt("Dán mã GitHub (token) của bạn. Mã chỉ lưu trên trình duyệt này.")||"").trim();if(!t)return;
+ const head={Authorization:"Bearer "+t,Accept:"application/vnd.github+json"},btn=$("publish");btn.disabled=true;
+ try{
+  let r=await fetch(API+"?ref=main",{headers:head,cache:"no-store"});if(!r.ok)throw r.status;
+  const cur=await r.json(),remote=same(JSON.parse(dec(cur.content))),base=store.get(BASE);
+  if(remote!==base&&!confirm("Dữ liệu trên web có thể đã được sửa ở nơi khác. Ghi đè bằng bản trên máy này?"))return;
+  r=await fetch(API,{method:"PUT",headers:head,body:JSON.stringify({message:"Cập nhật dữ liệu tuyến",content:enc(JSON.stringify(lanes,null,1)),sha:cur.sha,branch:"main"})});if(!r.ok)throw r.status;
+  localStorage.setItem(TK,t);saved=same(lanes);store.del(KEY);store.del(BASE);show("Đã lưu. Người khác sẽ thấy sau khoảng 1–2 phút.");
+ }catch(e){if(e===401)store.del(TK);show("Không lưu lên web được ("+(typeof e==="number"?"mã lỗi "+e:"lỗi kết nối")+"). Bản nháp vẫn còn. Lỗi 401, 403 hoặc 404: kiểm tra mã và quyền ghi.")}
+ finally{btn.disabled=false}
+};
 (async()=>{const d=draft();if(d){lanes=d;show(NOTE);return refresh()}
- try{const r=await fetch("data.json",{cache:"no-store"});if(!r.ok)throw 0;lanes=await r.json();show("");refresh()}catch(e){show("Không tải được data.json. Kiểm tra file này đã nằm cùng chỗ với index.html.")}})();
+ try{const t=store.get(TK);let r;
+  if(t)r=await fetch(API+"?ref=main",{headers:{Authorization:"Bearer "+t,Accept:"application/vnd.github.raw+json"},cache:"no-store"}).catch(()=>null);
+  if(!r||!r.ok)r=await fetch("data.json",{cache:"no-store"});
+  if(!r.ok)throw 0;lanes=await r.json();saved=same(lanes);show("");refresh()}catch(e){show("Không tải được data.json. Kiểm tra file này đã nằm cùng chỗ với index.html.")}})();
 </script>
 </body></html>
