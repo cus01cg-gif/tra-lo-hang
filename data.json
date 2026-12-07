@@ -327,5 +327,44 @@
   "updated": "2026-12-05",
   "transit": "D6 nối D7",
   "cap": "2 LD"
+ },
+ {
+  "id": "easyspeed-br",
+  "supplier": "Easyspeed",
+  "airline": "BR",
+  "origin": "",
+  "dest": "LAX, ORD, JFK",
+  "days": [],
+  "level": "",
+  "updated": "2026-12-07",
+  "role": "Supplier + Customer",
+  "note": "Có tải BR đi LAX, ORD, JFK. Có hàng đi Mỹ riêng, nhưng chủ đạo tận dụng tải dưới supplier là chính.",
+  "source": "Tin nhắn người dùng 07/12/2026"
+ },
+ {
+  "id": "easyspeed-ck",
+  "supplier": "Easyspeed",
+  "airline": "CK",
+  "origin": "",
+  "dest": "US",
+  "days": [],
+  "level": "",
+  "updated": "2026-12-07",
+  "role": "Supplier + Customer",
+  "note": "Có tải đi Mỹ. Chủ đạo tận dụng tải dưới supplier là chính.",
+  "source": "Tin nhắn người dùng 07/12/2026"
+ },
+ {
+  "id": "easyspeed-cz",
+  "supplier": "Easyspeed",
+  "airline": "CZ",
+  "origin": "",
+  "dest": "US",
+  "days": [],
+  "level": "",
+  "updated": "2026-12-07",
+  "role": "Supplier + Customer",
+  "note": "Có tải đi Mỹ. Chủ đạo tận dụng tải dưới supplier là chính.",
+  "source": "Tin nhắn người dùng 07/12/2026"
  }
 ]
