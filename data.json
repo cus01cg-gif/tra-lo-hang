@@ -366,5 +366,30 @@
   "role": "Supplier + Customer",
   "note": "Có tải đi Mỹ. Chủ đạo tận dụng tải dưới supplier là chính.",
   "source": "Tin nhắn người dùng 07/12/2026"
+ },
+ {
+  "id": "nettreck-cz",
+  "supplier": "Nettreck",
+  "airline": "CZ",
+  "origin": "",
+  "dest": "LAX, ORD",
+  "days": [],
+  "level": "",
+  "updated": "2026-12-08",
+  "cap": "BSA 150 tons/tháng",
+  "source": "Tin nhắn người dùng 08/12/2026"
+ },
+ {
+  "id": "nettreck-ck",
+  "supplier": "Nettreck",
+  "airline": "CK",
+  "origin": "",
+  "dest": "",
+  "days": [],
+  "level": "",
+  "updated": "2026-12-08",
+  "cap": "Adhoc, charter O3",
+  "note": "Chưa rõ dest.",
+  "source": "Tin nhắn người dùng 08/12/2026"
  }
 ]
