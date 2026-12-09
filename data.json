@@ -391,5 +391,29 @@
   "cap": "Adhoc, charter O3",
   "note": "Chưa rõ dest.",
   "source": "Tin nhắn người dùng 08/12/2026"
+ },
+ {
+  "id": "yiyu-ck",
+  "supplier": "YIYU",
+  "airline": "CK",
+  "origin": "",
+  "dest": "LAX, ORD",
+  "days": [],
+  "level": "",
+  "updated": "2026-12-09",
+  "cap": "250 tons/tháng",
+  "source": "Tin nhắn người dùng 09/12/2026"
+ },
+ {
+  "id": "yiyu-cz",
+  "supplier": "YIYU",
+  "airline": "CZ",
+  "origin": "",
+  "dest": "LAX, ORD",
+  "days": [],
+  "level": "",
+  "updated": "2026-12-09",
+  "cap": "250 tons/tháng",
+  "source": "Tin nhắn người dùng 09/12/2026"
  }
 ]
