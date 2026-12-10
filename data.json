@@ -1,419 +1,431 @@
 [
- {
-  "id": "airglobal-cv",
-  "supplier": "Air Global",
-  "airline": "CV",
-  "origin": "",
-  "dest": "ORD, LAX, DFW, JFK",
-  "days": [],
-  "level": "",
-  "updated": "2026-12-05",
-  "note": "Là supplier, có thể là khách hàng luôn.",
-  "role": "Supplier + Customer",
-  "cap": "BSA"
- },
- {
-  "id": "cargomaster-vn",
-  "supplier": "Cargo Master",
-  "airline": "VN",
-  "origin": "",
-  "dest": "",
-  "days": [],
-  "level": "",
-  "updated": "2026-12-05",
-  "note": "Sân sau của VN, lấy được tải allotment. Chưa rõ dest.",
-  "cap": "Allotment"
- },
- {
-  "id": "dimerco-br",
-  "supplier": "Dimerco",
-  "airline": "BR",
-  "origin": "",
-  "dest": "LAX, ORD",
-  "days": [],
-  "level": "",
-  "updated": "2026-12-05",
-  "role": "Supplier + Customer",
-  "transit": "Nối 3-4 ngày",
-  "cap": "BSA"
- },
- {
-  "id": "fe-cv",
-  "supplier": "FE",
-  "airline": "CV",
-  "origin": "",
-  "dest": "LAX, DFW, ORD, JFK",
-  "days": [],
-  "level": "",
-  "updated": "2026-12-05",
-  "role": "Supplier + Customer",
-  "cap": "BSA"
- },
- {
-  "id": "mass-ci",
-  "supplier": "MASS",
-  "airline": "CI",
-  "origin": "",
-  "dest": "ORD",
-  "days": [
-   4,
-   6
-  ],
-  "level": "",
-  "updated": "2026-12-05",
-  "note": "ETD D4/D6.",
-  "role": "Supplier + Customer",
-  "transit": "Có nối chuyến, thời gian nối 1-2 ngày",
-  "cap": ""
- },
- {
-  "id": "pandan-ck",
-  "supplier": "Pandan",
-  "airline": "CK",
-  "origin": "",
-  "dest": "ORD, LAX",
-  "days": [],
-  "level": "",
-  "updated": "2026-12-05",
-  "role": "Supplier + Customer",
-  "cap": "BSA"
- },
- {
-  "id": "pandan-cv",
-  "supplier": "Pandan",
-  "airline": "CV",
-  "origin": "",
-  "dest": "DFW, LAX, ORD, JFK",
-  "days": [],
-  "level": "",
-  "updated": "2026-12-05",
-  "role": "Supplier + Customer",
-  "cap": "BSA"
- },
- {
-  "id": "pandan-cz",
-  "supplier": "Pandan",
-  "airline": "CZ",
-  "origin": "",
-  "dest": "ORD, LAX",
-  "days": [],
-  "level": "",
-  "updated": "2026-12-05",
-  "role": "Supplier + Customer",
-  "cap": "BSA"
- },
- {
-  "id": "skyplanet-5y-ord",
-  "supplier": "Sky Planet",
-  "airline": "5Y",
-  "origin": "",
-  "dest": "ORD",
-  "days": [
-   7
-  ],
-  "level": "",
-  "updated": "2026-12-05",
-  "note": "Tải charter. ETD D7.",
-  "transit": "Nối 2 ngày",
-  "cap": "2 Q7, 6 tons/tuần (charter)"
- },
- {
-  "id": "skyplanet-ci-lax",
-  "supplier": "Sky Planet",
-  "airline": "CI",
-  "origin": "",
-  "dest": "LAX",
-  "days": [
-   1,
-   3
-  ],
-  "level": "",
-  "updated": "2026-12-05",
-  "note": "ETD D1/D3. Lịch cũ: D1 nối D2, D3 nối D4.",
-  "transit": "Nối 2 ngày",
-  "cap": "2 Q5, 5,5 tons/tuần"
- },
- {
-  "id": "skyplanet-cv-dfw",
-  "supplier": "Sky Planet",
-  "airline": "CV",
-  "origin": "",
-  "dest": "DFW",
-  "days": [
-   4,
-   6
-  ],
-  "level": "",
-  "updated": "2026-12-05",
-  "alert": "Cần xác nhận còn chạy không",
-  "note": "ETD D4 và D6 (nối D6). Dòng cũ trên Notion, chưa có trong danh sách mới của Skyplanet.",
-  "transit": "Có nối chuyến (D6)"
- },
- {
-  "id": "skyplanet-cv-eu",
-  "supplier": "Sky Planet",
-  "airline": "CV",
-  "origin": "",
-  "dest": "EU",
-  "days": [],
-  "level": "",
-  "updated": "2026-12-05",
-  "note": "Bay hàng tuần, chưa rõ ngày.",
-  "cap": "2 tons/tuần"
- },
- {
-  "id": "skyplanet-cv-ord",
-  "supplier": "Sky Planet",
-  "airline": "CV",
-  "origin": "",
-  "dest": "ORD",
-  "days": [
-   4,
-   7
-  ],
-  "level": "",
-  "updated": "2026-12-05",
-  "note": "ETD D4/D7. Lịch cũ: D4 nối D5, D6/D7 nối D1.",
-  "transit": "Nối 2 ngày",
-  "cap": "2 Q7, 6 tons/tuần"
- },
- {
-  "id": "skyplanet-jl-dfw",
-  "supplier": "Sky Planet",
-  "airline": "JL",
-  "origin": "",
-  "dest": "DFW",
-  "days": [
-   4,
-   5
-  ],
-  "level": "",
-  "updated": "2026-12-05",
-  "note": "ETD D4/D5. Dữ liệu nhập tay.",
-  "transit": "Nối 3 ngày",
-  "cap": "2 LD, 3,2 tons/tuần"
- },
- {
-  "id": "skyplanet-jl-lax",
-  "supplier": "Sky Planet",
-  "airline": "JL",
-  "origin": "",
-  "dest": "LAX",
-  "days": [
-   1
-  ],
-  "level": "",
-  "updated": "2026-12-05",
-  "note": "ETD D1. Dữ liệu nhập tay.",
-  "transit": "Nối 2 ngày",
-  "cap": "1 LD"
- },
- {
-  "id": "skyplanet-jl-ord",
-  "supplier": "Sky Planet",
-  "airline": "JL",
-  "origin": "",
-  "dest": "ORD",
-  "days": [
-   1
-  ],
-  "level": "",
-  "updated": "2026-12-05",
-  "note": "ETD D1. Dữ liệu nhập tay.",
-  "transit": "Nối 2 ngày",
-  "cap": "1 LD"
- },
- {
-  "id": "skyplanet-nh-ord",
-  "supplier": "Sky Planet",
-  "airline": "NH",
-  "origin": "",
-  "dest": "ORD",
-  "days": [
-   4
-  ],
-  "level": "",
-  "updated": "2026-12-05",
-  "note": "ETD D4. Dữ liệu nhập tay.",
-  "transit": "Nối 3 ngày",
-  "cap": "1 MDP, 2,1 tons/tuần"
- },
- {
-  "id": "skyplanet-tk-all",
-  "supplier": "Sky Planet",
-  "airline": "TK",
-  "origin": "",
-  "dest": "ALL",
-  "days": [],
-  "level": "",
-  "updated": "2026-12-05",
-  "note": "Bay hàng tháng. Dữ liệu nhập tay, chưa có trên Notion.",
-  "cap": "100 tons/tháng"
- },
- {
-  "id": "trust",
-  "supplier": "Trust",
-  "airline": "",
-  "origin": "",
-  "dest": "",
-  "days": [],
-  "level": "",
-  "updated": "2026-12-05",
-  "note": "Bên coload, ký được nhiều hợp đồng với global, có nhiều hàng của các khách global. Chưa có thông tin airline/dest.",
-  "role": "Coload"
- },
- {
-  "id": "viva-br-lax",
-  "supplier": "VIVA",
-  "airline": "BR",
-  "origin": "",
-  "dest": "LAX",
-  "days": [],
-  "level": "",
-  "updated": "2026-12-05",
-  "transit": "TT 4-5 ngày",
-  "cap": "20 tons"
- },
- {
-  "id": "viva-br-sfo",
-  "supplier": "VIVA",
-  "airline": "BR",
-  "origin": "",
-  "dest": "SFO",
-  "days": [],
-  "level": "",
-  "updated": "2026-12-05",
-  "transit": "TT 4-5 ngày",
-  "cap": "10 tons"
- },
- {
-  "id": "viva-cx-lax",
-  "supplier": "VIVA",
-  "airline": "CX",
-  "origin": "",
-  "dest": "LAX",
-  "days": [
-   4
-  ],
-  "level": "",
-  "updated": "2026-12-05",
-  "transit": "D4 nối D6",
-  "cap": "1 Q7, pivot 2700 kg"
- },
- {
-  "id": "viva-sq-lax",
-  "supplier": "VIVA",
-  "airline": "SQ",
-  "origin": "",
-  "dest": "LAX",
-  "days": [
-   1
-  ],
-  "level": "",
-  "updated": "2026-12-05",
-  "transit": "D1 nối D2",
-  "cap": "1 LD"
- },
- {
-  "id": "viva-sq-sea",
-  "supplier": "VIVA",
-  "airline": "SQ",
-  "origin": "",
-  "dest": "SEA",
-  "days": [
-   6
-  ],
-  "level": "",
-  "updated": "2026-12-05",
-  "transit": "D6 nối D7",
-  "cap": "2 LD"
- },
- {
-  "id": "easyspeed-br",
-  "supplier": "Easyspeed",
-  "airline": "BR",
-  "origin": "",
-  "dest": "LAX, ORD, JFK",
-  "days": [],
-  "level": "",
-  "updated": "2026-12-07",
-  "role": "Supplier + Customer",
-  "note": "Có tải BR đi LAX, ORD, JFK. Có hàng đi Mỹ riêng, nhưng chủ đạo tận dụng tải dưới supplier là chính.",
-  "source": "Tin nhắn người dùng 07/12/2026"
- },
- {
-  "id": "easyspeed-ck",
-  "supplier": "Easyspeed",
-  "airline": "CK",
-  "origin": "",
-  "dest": "US",
-  "days": [],
-  "level": "",
-  "updated": "2026-12-07",
-  "role": "Supplier + Customer",
-  "note": "Có tải đi Mỹ. Chủ đạo tận dụng tải dưới supplier là chính.",
-  "source": "Tin nhắn người dùng 07/12/2026"
- },
- {
-  "id": "easyspeed-cz",
-  "supplier": "Easyspeed",
-  "airline": "CZ",
-  "origin": "",
-  "dest": "US",
-  "days": [],
-  "level": "",
-  "updated": "2026-12-07",
-  "role": "Supplier + Customer",
-  "note": "Có tải đi Mỹ. Chủ đạo tận dụng tải dưới supplier là chính.",
-  "source": "Tin nhắn người dùng 07/12/2026"
- },
- {
-  "id": "nettreck-cz",
-  "supplier": "Nettreck",
-  "airline": "CZ",
-  "origin": "",
-  "dest": "LAX, ORD",
-  "days": [],
-  "level": "",
-  "updated": "2026-12-08",
-  "cap": "BSA 150 tons/tháng",
-  "source": "Tin nhắn người dùng 08/12/2026"
- },
- {
-  "id": "nettreck-ck",
-  "supplier": "Nettreck",
-  "airline": "CK",
-  "origin": "",
-  "dest": "",
-  "days": [],
-  "level": "",
-  "updated": "2026-12-08",
-  "cap": "Adhoc, charter O3",
-  "note": "Chưa rõ dest.",
-  "source": "Tin nhắn người dùng 08/12/2026"
- },
- {
-  "id": "yiyu-ck",
-  "supplier": "YIYU",
-  "airline": "CK",
-  "origin": "",
-  "dest": "LAX, ORD",
-  "days": [],
-  "level": "",
-  "updated": "2026-12-09",
-  "cap": "250 tons/tháng",
-  "source": "Tin nhắn người dùng 09/12/2026"
- },
- {
-  "id": "yiyu-cz",
-  "supplier": "YIYU",
-  "airline": "CZ",
-  "origin": "",
-  "dest": "LAX, ORD",
-  "days": [],
-  "level": "",
-  "updated": "2026-12-09",
-  "cap": "250 tons/tháng",
-  "source": "Tin nhắn người dùng 09/12/2026"
- }
+  {
+    "id": "airglobal-cv",
+    "supplier": "Air Global",
+    "airline": "CV",
+    "origin": "",
+    "dest": "ORD, LAX, DFW, JFK",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-05",
+    "note": "Là supplier, có thể là khách hàng luôn.",
+    "role": "Supplier + Customer",
+    "cap": "BSA"
+  },
+  {
+    "id": "cargomaster-vn",
+    "supplier": "Cargo Master",
+    "airline": "VN",
+    "origin": "",
+    "dest": "",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-05",
+    "note": "Sân sau của VN, lấy được tải allotment. Chưa rõ dest.",
+    "cap": "Allotment"
+  },
+  {
+    "id": "dimerco-br",
+    "supplier": "Dimerco",
+    "airline": "BR",
+    "origin": "",
+    "dest": "LAX, ORD",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-05",
+    "role": "Supplier + Customer",
+    "transit": "Nối 3-4 ngày",
+    "cap": "BSA"
+  },
+  {
+    "id": "fe-cv",
+    "supplier": "FE",
+    "airline": "CV",
+    "origin": "",
+    "dest": "LAX, DFW, ORD, JFK",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-05",
+    "role": "Supplier + Customer",
+    "cap": "BSA"
+  },
+  {
+    "id": "mass-ci",
+    "supplier": "MASS",
+    "airline": "CI",
+    "origin": "",
+    "dest": "ORD",
+    "days": [
+      4,
+      6
+    ],
+    "level": "",
+    "updated": "2026-12-05",
+    "note": "ETD D4/D6.",
+    "role": "Supplier + Customer",
+    "transit": "Có nối chuyến, thời gian nối 1-2 ngày",
+    "cap": ""
+  },
+  {
+    "id": "pandan-ck",
+    "supplier": "Pandan",
+    "airline": "CK",
+    "origin": "",
+    "dest": "ORD, LAX",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-05",
+    "role": "Supplier + Customer",
+    "cap": "BSA"
+  },
+  {
+    "id": "pandan-cv",
+    "supplier": "Pandan",
+    "airline": "CV",
+    "origin": "",
+    "dest": "DFW, LAX, ORD, JFK",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-05",
+    "role": "Supplier + Customer",
+    "cap": "BSA"
+  },
+  {
+    "id": "pandan-cz",
+    "supplier": "Pandan",
+    "airline": "CZ",
+    "origin": "",
+    "dest": "ORD, LAX",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-05",
+    "role": "Supplier + Customer",
+    "cap": "BSA"
+  },
+  {
+    "id": "skyplanet-5y-ord",
+    "supplier": "Sky Planet",
+    "airline": "5Y",
+    "origin": "",
+    "dest": "ORD",
+    "days": [
+      7
+    ],
+    "level": "",
+    "updated": "2026-12-05",
+    "note": "Tải charter. ETD D7.",
+    "transit": "Nối 2 ngày",
+    "cap": "2 Q7, 6 tons/tuần (charter)"
+  },
+  {
+    "id": "skyplanet-ci-lax",
+    "supplier": "Sky Planet",
+    "airline": "CI",
+    "origin": "",
+    "dest": "LAX",
+    "days": [
+      1,
+      3
+    ],
+    "level": "",
+    "updated": "2026-12-05",
+    "note": "ETD D1/D3. Lịch cũ: D1 nối D2, D3 nối D4.",
+    "transit": "Nối 2 ngày",
+    "cap": "2 Q5, 5,5 tons/tuần"
+  },
+  {
+    "id": "skyplanet-cv-dfw",
+    "supplier": "Sky Planet",
+    "airline": "CV",
+    "origin": "",
+    "dest": "DFW",
+    "days": [
+      4,
+      6
+    ],
+    "level": "",
+    "updated": "2026-12-05",
+    "alert": "Cần xác nhận còn chạy không",
+    "note": "ETD D4 và D6 (nối D6). Dòng cũ trên Notion, chưa có trong danh sách mới của Skyplanet.",
+    "transit": "Có nối chuyến (D6)"
+  },
+  {
+    "id": "skyplanet-cv-eu",
+    "supplier": "Sky Planet",
+    "airline": "CV",
+    "origin": "",
+    "dest": "EU",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-05",
+    "note": "Bay hàng tuần, chưa rõ ngày.",
+    "cap": "2 tons/tuần"
+  },
+  {
+    "id": "skyplanet-cv-ord",
+    "supplier": "Sky Planet",
+    "airline": "CV",
+    "origin": "",
+    "dest": "ORD",
+    "days": [
+      4,
+      7
+    ],
+    "level": "",
+    "updated": "2026-12-05",
+    "note": "ETD D4/D7. Lịch cũ: D4 nối D5, D6/D7 nối D1.",
+    "transit": "Nối 2 ngày",
+    "cap": "2 Q7, 6 tons/tuần"
+  },
+  {
+    "id": "skyplanet-jl-dfw",
+    "supplier": "Sky Planet",
+    "airline": "JL",
+    "origin": "",
+    "dest": "DFW",
+    "days": [
+      4,
+      5
+    ],
+    "level": "",
+    "updated": "2026-12-05",
+    "note": "ETD D4/D5. Dữ liệu nhập tay.",
+    "transit": "Nối 3 ngày",
+    "cap": "2 LD, 3,2 tons/tuần"
+  },
+  {
+    "id": "skyplanet-jl-lax",
+    "supplier": "Sky Planet",
+    "airline": "JL",
+    "origin": "",
+    "dest": "LAX",
+    "days": [
+      1
+    ],
+    "level": "",
+    "updated": "2026-12-05",
+    "note": "ETD D1. Dữ liệu nhập tay.",
+    "transit": "Nối 2 ngày",
+    "cap": "1 LD"
+  },
+  {
+    "id": "skyplanet-jl-ord",
+    "supplier": "Sky Planet",
+    "airline": "JL",
+    "origin": "",
+    "dest": "ORD",
+    "days": [
+      1
+    ],
+    "level": "",
+    "updated": "2026-12-05",
+    "note": "ETD D1. Dữ liệu nhập tay.",
+    "transit": "Nối 2 ngày",
+    "cap": "1 LD"
+  },
+  {
+    "id": "skyplanet-nh-ord",
+    "supplier": "Sky Planet",
+    "airline": "NH",
+    "origin": "",
+    "dest": "ORD",
+    "days": [
+      4
+    ],
+    "level": "",
+    "updated": "2026-12-05",
+    "note": "ETD D4. Dữ liệu nhập tay.",
+    "transit": "Nối 3 ngày",
+    "cap": "1 MDP, 2,1 tons/tuần"
+  },
+  {
+    "id": "skyplanet-tk-all",
+    "supplier": "Sky Planet",
+    "airline": "TK",
+    "origin": "",
+    "dest": "ALL",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-05",
+    "note": "Bay hàng tháng. Dữ liệu nhập tay, chưa có trên Notion.",
+    "cap": "100 tons/tháng"
+  },
+  {
+    "id": "trust",
+    "supplier": "Trust",
+    "airline": "",
+    "origin": "",
+    "dest": "",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-05",
+    "note": "Bên coload, ký được nhiều hợp đồng với global, có nhiều hàng của các khách global. Chưa có thông tin airline/dest.",
+    "role": "Coload"
+  },
+  {
+    "id": "viva-br-lax",
+    "supplier": "VIVA",
+    "airline": "BR",
+    "origin": "",
+    "dest": "LAX",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-05",
+    "transit": "TT 4-5 ngày",
+    "cap": "20 tons"
+  },
+  {
+    "id": "viva-br-sfo",
+    "supplier": "VIVA",
+    "airline": "BR",
+    "origin": "",
+    "dest": "SFO",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-05",
+    "transit": "TT 4-5 ngày",
+    "cap": "10 tons"
+  },
+  {
+    "id": "viva-cx-lax",
+    "supplier": "VIVA",
+    "airline": "CX",
+    "origin": "",
+    "dest": "LAX",
+    "days": [
+      4
+    ],
+    "level": "",
+    "updated": "2026-12-05",
+    "transit": "D4 nối D6",
+    "cap": "1 Q7, pivot 2700 kg"
+  },
+  {
+    "id": "viva-sq-lax",
+    "supplier": "VIVA",
+    "airline": "SQ",
+    "origin": "",
+    "dest": "LAX",
+    "days": [
+      1
+    ],
+    "level": "",
+    "updated": "2026-12-05",
+    "transit": "D1 nối D2",
+    "cap": "1 LD"
+  },
+  {
+    "id": "viva-sq-sea",
+    "supplier": "VIVA",
+    "airline": "SQ",
+    "origin": "",
+    "dest": "SEA",
+    "days": [
+      6
+    ],
+    "level": "",
+    "updated": "2026-12-05",
+    "transit": "D6 nối D7",
+    "cap": "2 LD"
+  },
+  {
+    "id": "easyspeed-br",
+    "supplier": "Easyspeed",
+    "airline": "BR",
+    "origin": "",
+    "dest": "LAX, ORD, JFK",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-07",
+    "role": "Supplier + Customer",
+    "note": "Có tải BR đi LAX, ORD, JFK. Có hàng đi Mỹ riêng, nhưng chủ đạo tận dụng tải dưới supplier là chính.",
+    "source": "Tin nhắn người dùng 07/12/2026"
+  },
+  {
+    "id": "easyspeed-ck",
+    "supplier": "Easyspeed",
+    "airline": "CK",
+    "origin": "",
+    "dest": "US",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-07",
+    "role": "Supplier + Customer",
+    "note": "Có tải đi Mỹ. Chủ đạo tận dụng tải dưới supplier là chính.",
+    "source": "Tin nhắn người dùng 07/12/2026"
+  },
+  {
+    "id": "easyspeed-cz",
+    "supplier": "Easyspeed",
+    "airline": "CZ",
+    "origin": "",
+    "dest": "US",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-07",
+    "role": "Supplier + Customer",
+    "note": "Có tải đi Mỹ. Chủ đạo tận dụng tải dưới supplier là chính.",
+    "source": "Tin nhắn người dùng 07/12/2026"
+  },
+  {
+    "id": "nettreck-cz",
+    "supplier": "Nettreck",
+    "airline": "CZ",
+    "origin": "",
+    "dest": "LAX, ORD",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-08",
+    "cap": "BSA 150 tons/tháng",
+    "source": "Tin nhắn người dùng 08/12/2026"
+  },
+  {
+    "id": "nettreck-ck",
+    "supplier": "Nettreck",
+    "airline": "CK",
+    "origin": "",
+    "dest": "",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-08",
+    "cap": "Adhoc, charter O3",
+    "note": "Chưa rõ dest.",
+    "source": "Tin nhắn người dùng 08/12/2026"
+  },
+  {
+    "id": "yiyu-ck",
+    "supplier": "YIYU",
+    "airline": "CK",
+    "origin": "",
+    "dest": "LAX, ORD",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-09",
+    "cap": "250 tons/tháng",
+    "source": "Tin nhắn người dùng 09/12/2026"
+  },
+  {
+    "id": "yiyu-cz",
+    "supplier": "YIYU",
+    "airline": "CZ",
+    "origin": "",
+    "dest": "LAX, ORD",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-09",
+    "cap": "250 tons/tháng",
+    "source": "Tin nhắn người dùng 09/12/2026"
+  },
+  {
+    "id": "speedlog-ci",
+    "supplier": "Speed Log",
+    "airline": "CI",
+    "origin": "",
+    "dest": "LAX",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-10",
+    "cap": "BSA",
+    "source": "Tin nhắn người dùng 10/12/2026"
+  }
 ]
