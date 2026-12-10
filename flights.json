@@ -1,0 +1,117 @@
+[
+ {
+  "id": "cv-han-d4",
+  "airline": "CV",
+  "name": "Cargolux",
+  "route": "HAN → HKG → LUX",
+  "days": [
+   4
+  ],
+  "etd": "07:05",
+  "eta": "20:30",
+  "flight": "CV7623",
+  "craft": "B747F",
+  "price": "",
+  "note": "Lịch tháng 2/2026 của hãng, cần xác nhận lịch tháng 12.",
+  "source": "https://www-v2.cargolux.com/media/0wupvh2i/cargolux-schedule-worldwide-february-2026.pdf",
+  "updated": "2026-12-10"
+ },
+ {
+  "id": "cv-han-d6",
+  "airline": "CV",
+  "name": "Cargolux",
+  "route": "HAN → HKG → LUX",
+  "days": [
+   6
+  ],
+  "etd": "05:50",
+  "eta": "19:20",
+  "flight": "CV7626",
+  "craft": "B747F",
+  "price": "",
+  "note": "Lịch tháng 2/2026 của hãng, cần xác nhận lịch tháng 12.",
+  "source": "https://www-v2.cargolux.com/media/0wupvh2i/cargolux-schedule-worldwide-february-2026.pdf",
+  "updated": "2026-12-10"
+ },
+ {
+  "id": "cv-han-d7",
+  "airline": "CV",
+  "name": "Cargolux",
+  "route": "HAN → HKG → LUX",
+  "days": [
+   7
+  ],
+  "etd": "20:20",
+  "eta": "09:40 (+1)",
+  "flight": "CV7957",
+  "craft": "B747F",
+  "price": "",
+  "note": "Lịch tháng 2/2026 của hãng, cần xác nhận lịch tháng 12.",
+  "source": "https://www-v2.cargolux.com/media/0wupvh2i/cargolux-schedule-worldwide-february-2026.pdf",
+  "updated": "2026-12-10"
+ },
+ {
+  "id": "cv-sgn-d5",
+  "airline": "CV",
+  "name": "Cargolux",
+  "route": "SGN → HKG → LUX",
+  "days": [
+   5
+  ],
+  "etd": "04:55",
+  "eta": "19:20",
+  "flight": "CV7954",
+  "craft": "B747F",
+  "price": "",
+  "note": "Lịch tháng 2/2026 của hãng, cần xác nhận lịch tháng 12.",
+  "source": "https://www-v2.cargolux.com/media/0wupvh2i/cargolux-schedule-worldwide-february-2026.pdf",
+  "updated": "2026-12-10"
+ },
+ {
+  "id": "cv-sgn-d7",
+  "airline": "CV",
+  "name": "Cargolux",
+  "route": "SGN → HKG → LUX",
+  "days": [
+   7
+  ],
+  "etd": "01:45",
+  "eta": "18:10",
+  "flight": "CV7856",
+  "craft": "B747F",
+  "price": "",
+  "note": "Lịch tháng 2/2026 của hãng, cần xác nhận lịch tháng 12.",
+  "source": "https://www-v2.cargolux.com/media/0wupvh2i/cargolux-schedule-worldwide-february-2026.pdf",
+  "updated": "2026-12-10"
+ },
+ {
+  "id": "ck-han-pvg-288",
+  "airline": "CK",
+  "name": "China Cargo Airlines",
+  "route": "HAN → PVG",
+  "days": [],
+  "etd": "20:40",
+  "eta": "00:40 (+1)",
+  "flight": "CK288",
+  "craft": "B777F",
+  "price": "",
+  "note": "Chưa rõ ngày bay cụ thể; chặng đi Mỹ chưa có lịch.",
+  "source": "https://www.flightstats.com/v2/flight-tracker/CK/288",
+  "updated": "2026-12-10"
+ },
+ {
+  "id": "ck-han-pvg-278",
+  "airline": "CK",
+  "name": "China Cargo Airlines",
+  "route": "HAN → PVG",
+  "days": [],
+  "etd": "00:15",
+  "eta": "04:15",
+  "flight": "CK278",
+  "craft": "B777F",
+  "price": "",
+  "note": "Chưa rõ ngày bay cụ thể; chặng đi Mỹ chưa có lịch.",
+  "source": "https://www.flightstats.com/v2/flight-tracker/CK/278",
+  "updated": "2026-12-10"
+ }
+]
