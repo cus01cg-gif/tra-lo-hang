@@ -24,18 +24,15 @@ nav{display:flex;gap:8px;margin-left:auto}nav button{border:0;padding:9px 18px;b
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header><div><h1>✈ CHECK SPACE</h1><small>Nhập detail lô hàng → biết nên check giá supplier nào</small></div>
-<nav><button id="t0" aria-selected="true">📋 Tải theo line &amp; dest</button><button id="t1" aria-selected="false">🔎 Tra lô hàng</button><button id="t2" aria-selected="false">🗂 Dữ liệu tuyến</button></nav></header>
+<nav><button id="t0" aria-selected="true">📋 Tải theo line &amp; dest</button><button id="t1" aria-selected="false">🔎 Tra lô hàng</button><button id="t3" aria-selected="false">📅 Theo tuần</button><button id="t4" aria-selected="false">🛫 Lịch bay &amp; giá</button><button id="t2" aria-selected="false">🗂 Dữ liệu tuyến</button></nav></header>
 <main>
 <div id="status" role="status">Đang tải dữ liệu…</div>
 <section id="s0"><div class="meta" style="margin-bottom:8px">Ô = supplier có tải line đó đến dest đó. <b>In đậm</b> = có BSA. ⚠ = cần xác nhận.</div><div class="tw" id="mx"></div></section>
 <section id="s1" hidden>
 <div class="box">
-<label for="quick">Dán nhanh detail (ví dụ cách gõ: SGN-FRA GW 850 CW 1200)</label>
-<div class="acts" style="flex-wrap:nowrap;margin-bottom:12px"><input id="quick"><button class="btn" id="fill">Điền</button></div>
 <form id="q">
-<div class="g"><div><label for="o">Origin *</label><input id="o" maxlength="3" placeholder="SGN" required></div><div><label for="d">Dest *</label><input id="d" maxlength="3" placeholder="FRA" required></div><div><label for="gw">GW (kg) *</label><input id="gw" type="number" min="0" step="any" required></div><div><label for="cw">CW (kg)</label><input id="cw" type="number" min="0" step="any" placeholder="tự tính nếu có CBM"></div></div>
-<div class="g"><div><label for="cbm">CBM</label><input id="cbm" type="number" min="0" step="any"></div><div><label for="h">Chiều cao kiện max (cm)</label><input id="h" type="number" min="0"></div><div><label for="com">Loại hàng</label><select id="com"></select></div></div>
-<div class="acts"><button class="btn p">Tìm supplier</button><button class="btn" type="reset">Xóa</button></div>
+<label for="d">Dest (VD: LAX, ORD hoặc US, EU)</label>
+<div class="acts" style="flex-wrap:nowrap"><input id="d" maxlength="3" placeholder="LAX" required style="text-transform:uppercase"><button class="btn p">Tìm supplier</button><button class="btn" type="reset">Xóa</button></div>
 </form></div>
 <div id="res" aria-live="polite"></div>
 </section>
@@ -54,6 +51,8 @@ nav{display:flex;gap:8px;margin-left:auto}nav button{border:0;padding:9px 18px;b
 </form>
 <div class="tw" id="list"></div>
 </section>
+<section id="s3" hidden><div class="box"><label for="wmonth">Tháng</label><input id="wmonth" type="month" style="max-width:200px"><div class="wkb" id="wkbtns"></div><div class="meta">Tuần tính từ Thứ 2 đến Chủ nhật; tuần 1 bắt đầu từ ngày 1 của tháng.</div></div><div id="wkbody"></div></section>
+<section id="s4" hidden><div class="box"><input id="ffind" placeholder="Tìm line, chặng, chuyến…" aria-label="Tìm lịch bay"><div class="meta" style="margin-top:6px">Lịch bay lấy từ web hãng và nguồn tra cứu chuyến bay. Giá estimate do người dùng cập nhật.</div></div><div id="fbody"></div></section>
 </main>
 <dialog id="ask" style="border:0;border-radius:14px;padding:18px;width:min(360px,92vw)"><form method="dialog"><label for="ans" id="asklb"></label><input id="ans" type="password" autocomplete="off"><div class="acts" style="margin-top:12px"><button class="btn p" value="ok">OK</button><button class="btn" value="no">Hủy</button></div></form></dialog>
 <script>
@@ -63,27 +62,22 @@ const COM={dg:"DG",batt:"Pin / battery",per:"Perishable",val:"Hàng giá trị c
 const DAY=["T2","T3","T4","T5","T6","T7","CN"];
 const REG={EU:"FRA CDG AMS LHR LGG LUX MXP FCO MAD BCN BRU VIE ZRH MUC CPH ARN OSL HEL WAW PRG BUD LEJ HHN MAN DUB LIS ATH",US:"LAX JFK ORD SFO ATL DFW MIA IAH SEA BOS EWR IAD CVG ANC DEN PHX",CA:"YYZ YVR YUL YYC",ASIA:"ICN NRT HND KIX NGO PVG PEK PKX CAN SZX HKG TPE SIN BKK KUL CGK MNL DEL BOM MAA BLR DAC CMB PNH RGN HAN SGN DAD",ME:"DXB DWC DOH AUH RUH JED DMM KWI BAH MCT AMM TLV IST",AU:"SYD MEL BNE PER ADL AKL CHC"};
 let lanes=[],col=null,editing=null,searched=false;
-$("com").innerHTML='<option value="">General cargo</option>'+Object.entries(COM).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
 $("days").innerHTML=DAY.map((d,i)=>`<label><input type="checkbox" value="${i+1}">${d}</label>`).join("");
 $("nos").innerHTML=Object.entries(COM).map(([k,v])=>`<label><input type="checkbox" value="${k}">${v}</label>`).join("");
 const codes=s=>String(s||"").toUpperCase().split(/[^A-Z]+/).filter(Boolean);
 function tab(n){[0,1,2].forEach(i=>{$("s"+i).hidden=i!==n;$("t"+i).setAttribute("aria-selected",i===n)})}
 $("t0").onclick=()=>tab(0);$("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);
-$("fill").onclick=()=>{const s=$("quick").value.toUpperCase();let m=s.match(/\b([A-Z]{3})\s*(?:-|–|>|→|\/| TO )\s*([A-Z]{3})\b/);if(m){$("o").value=m[1];$("d").value=m[2]}
-const num=re=>{const x=s.match(re);return x?x[1].replace(",","."):""};
-[["gw",/GW\s*[:=]?\s*([\d.,]+)/],["cw",/CW\s*[:=]?\s*([\d.,]+)/],["cbm",/([\d.,]+)\s*CBM/]].forEach(([i,re])=>{const v=num(re).replace(/\.(?=\d{3}\b)/g,"");if(v)$(i).value=v})};
-$("quick").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("fill").click()}};
 function match(l,q){
  const dest=codes(l.dest),org=codes(l.origin);
  const exact=dest.includes(q.d),region=dest.find(x=>REG[x]&&REG[x].split(" ").includes(q.d));
- const any=dest.includes("ALL");if(!exact&&!region&&!any)return null;if(org.length&&!org.includes(q.o))return null;
+ const any=dest.includes("ALL");if(!exact&&!region&&!any)return null;if(q.o&&org.length&&!org.includes(q.o))return null;
  let score=(+l.level||2)*30+(exact?25:region?8:4),good=[],warn=[],block=[];
  good.push(exact?"Có dest "+q.d:region?"Theo khu vực "+region:"Mọi điểm đến");
  if(l.alert){score-=10;warn.push(l.alert)}
  if(l.level==3)good.push("Thế mạnh");
  if(/BSA/i.test(l.cap||"")){score+=15;good.push("Có tải BSA")}
  if(org.length)score+=5;
- if(+l.minKg){if(q.cw>=+l.minKg){score+=15;good.push("Hợp mốc từ "+l.minKg+" kg")}else{score-=15;warn.push("Mạnh từ "+l.minKg+" kg, lô này thấp hơn")}}
+ if(+l.minKg&&q.cw){if(q.cw>=+l.minKg){score+=15;good.push("Hợp mốc từ "+l.minKg+" kg")}else{score-=15;warn.push("Mạnh từ "+l.minKg+" kg, lô này thấp hơn")}}
  if(l.density){if(l.density===q.density){score+=15;good.push(q.density==="heavy"?"Hợp hàng nặng":"Hợp hàng volume")}else if(q.density){score-=8;warn.push(l.density==="heavy"?"Mạnh hàng nặng":"Mạnh hàng volume")}}
  if(q.com&&(l.no||[]).includes(q.com))block.push("Không nhận "+COM[q.com]);
  if(q.h&&+l.maxH){if(q.h>+l.maxH)block.push("Kiện cao "+q.h+" cm, giới hạn "+l.maxH+" cm")}else if(q.h)warn.push("Chưa rõ giới hạn chiều cao");
@@ -103,18 +97,16 @@ const sched=l=>{const t=times(l);return[t.go&&"Đi: "+t.go,t.to&&"Đến: "+t.to
 const info=(l,dep)=>{const t=times(l,dep),u="Chưa rõ";return`<div class="g" style="margin:8px 0 4px">${[["Tải",l.cap],["Ngày đi",t.go],["Ngày đến",t.to],["Transit time",t.tt],["Transit qua",l.transit],["Máy bay",l.craft]].map(([k,v])=>`<div><label>${k}</label>${esc(v||u)}</div>`).join("")}</div>`};
 function search(){
  if(!searched)return;
- const v=i=>$(i).value.trim(),gw=+v("gw"),vol=+v("cbm")*167;
- const cw=+v("cw")||Math.ceil(Math.max(gw,vol));
- const q={o:v("o").toUpperCase(),d:v("d").toUpperCase(),gw,cw,h:+v("h"),com:v("com"),density:cw>gw*1.15?"volume":gw?"heavy":""};
+ const q={o:"",d:$("d").value.trim().toUpperCase(),gw:0,cw:0,h:0,com:"",density:""};
  const all=lanes.map(l=>match(l,q)).filter(Boolean).sort((a,b)=>(a.block.length>0)-(b.block.length>0)||b.score-a.score);
- let h=`<div class="box"><b>${esc(q.o)} → ${esc(q.d)}</b> · GW ${gw} kg · CW ${cw} kg${v("cw")?"":" (tự tính, 1 CBM = 167 kg)"} · ${q.density==="volume"?"Hàng volume":"Hàng nặng"}</div>`;
- if(!all.length)h+=`<div class="empty">Chưa có dữ liệu nào khớp ${esc(q.o)} → ${esc(q.d)}.<br>Thêm tuyến ở tab “Dữ liệu tuyến”.</div>`;
+ let h=`<div class="box">Điểm đến: <b>${esc(q.d)}</b></div>`;
+ if(!all.length)h+=`<div class="empty">Chưa có dữ liệu nào khớp ${esc(q.d)}.<br>Thêm tuyến ở tab “Dữ liệu tuyến”.</div>`;
  let n=0;
  h+=all.map(r=>{const l=r.l;return`<div class="card ${r.block.length?"no":""}"><h3>${r.block.length?"⛔":"#"+(++n)} ${esc(l.supplier)} ${l.airline?`<span class="chip">${esc(l.airline)}</span>`:""}${l.role?`<span class="chip w">${esc(l.role)}</span>`:""}</h3><div class="chips">${r.block.map(x=>`<span class="chip w">⛔ ${esc(x)}</span>`).join("")}${r.good.map(x=>`<span class="chip ok">✓ ${esc(x)}</span>`).join("")}${r.warn.map(x=>`<span class="chip w">! ${esc(x)}</span>`).join("")}</div><div style="font-size:15px;margin:6px 0"><b>Line:</b> ${esc(l.airline||"chưa rõ")} &nbsp; <b>Dest:</b> ${esc(l.dest)} &nbsp; <b>Tải:</b> ${esc(l.cap||"chưa rõ")}</div>${sched(l)?`<details class="meta"><summary>Chi tiết lịch / transit</summary>${esc(sched(l))}</details>`:""}${l.note?`<div class="meta">📝 ${esc(l.note)}</div>`:""}${l.source?`<div class="meta">Nguồn: ${esc(l.source)}</div>`:""}</div>`}).join("");
  $("res").innerHTML=h;
 }
 $("q").onsubmit=e=>{e.preventDefault();searched=true;search()};
-$("q").onreset=()=>{searched=false;$("res").innerHTML="";$("quick").value=""};
+$("q").onreset=()=>{searched=false;$("res").innerHTML=""};
 function matrix(){
  const rows=lanes.filter(l=>codes(l.dest).length&&l.airline),al=[...new Set(rows.map(l=>l.airline.toUpperCase()))].sort(),ds=[...new Set(rows.flatMap(l=>codes(l.dest)))].sort((a,b)=>(a==="ALL")-(b==="ALL")||a.localeCompare(b));
  $("mx").innerHTML=rows.length?`<table><tr><th>Dest / Line</th>${al.map(a=>`<th>${esc(a)}</th>`).join("")}</tr>${ds.map(d=>`<tr><td><b>${d==="ALL"?"Mọi dest":esc(d)}</b></td>${al.map(a=>`<td>${rows.filter(l=>l.airline.toUpperCase()===a&&codes(l.dest).includes(d)).map(l=>{const n=(l.alert?"⚠ ":"")+esc(l.supplier);return`<div>${/BSA/i.test(l.cap||"")?`<b>${n}</b>`:n}</div>`}).join("")}</td>`).join("")}</tr>`).join("")}</table>`:'<div class="empty">Chưa có dữ liệu.</div>';
@@ -205,4 +197,5 @@ $("publish").onclick=publish;
   if(!r||!r.ok)r=await fetch("data.json",{cache:"no-store"});
   if(!r.ok)throw 0;lanes=await r.json();saved=same(lanes);show("");refresh()}catch(e){show("Không tải được data.json. Kiểm tra file này đã nằm cùng chỗ với index.html.")}})();
 </script>
+<script src="extra.js"></script>
 </body></html>
