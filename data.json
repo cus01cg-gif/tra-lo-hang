@@ -396,25 +396,27 @@
     "id": "yiyu-ck",
     "supplier": "YIYU",
     "airline": "CK",
-    "origin": "",
+    "origin": "HAN",
     "dest": "LAX, ORD",
     "days": [],
     "level": "",
-    "updated": "2026-12-09",
+    "updated": "2026-12-11",
     "cap": "250 tons/tháng",
-    "source": "Tin nhắn người dùng 09/12/2026"
+    "source": "Tin nhắn người dùng 09/12/2026",
+    "note": "Chuyên tải HAN → LAX."
   },
   {
     "id": "yiyu-cz",
     "supplier": "YIYU",
     "airline": "CZ",
-    "origin": "",
+    "origin": "HAN",
     "dest": "LAX, ORD",
     "days": [],
     "level": "",
-    "updated": "2026-12-09",
+    "updated": "2026-12-11",
     "cap": "250 tons/tháng",
-    "source": "Tin nhắn người dùng 09/12/2026"
+    "source": "Tin nhắn người dùng 09/12/2026",
+    "note": "Chuyên tải HAN → LAX."
   },
   {
     "id": "speedlog-ci",
