@@ -398,12 +398,16 @@
     "airline": "CK",
     "origin": "HAN",
     "dest": "LAX, ORD",
-    "days": [],
+    "days": [
+      4,
+      5,
+      6
+    ],
     "level": "",
     "updated": "2026-12-11",
     "cap": "250 tons/tháng",
     "source": "Tin nhắn người dùng 09/12/2026",
-    "note": "Chuyên tải HAN → LAX."
+    "note": "Chuyên tải HAN → LAX; ORD tùy theo tuần."
   },
   {
     "id": "yiyu-cz",
@@ -411,12 +415,18 @@
     "airline": "CZ",
     "origin": "HAN",
     "dest": "LAX, ORD",
-    "days": [],
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
     "level": "",
     "updated": "2026-12-11",
     "cap": "250 tons/tháng",
     "source": "Tin nhắn người dùng 09/12/2026",
-    "note": "Chuyên tải HAN → LAX."
+    "note": "Chuyên tải HAN → LAX; ORD tùy theo tuần."
   },
   {
     "id": "speedlog-ci",
