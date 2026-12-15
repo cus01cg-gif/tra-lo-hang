@@ -2,6 +2,8 @@
 const css=document.createElement("style");
 css.textContent="nav{flex-wrap:wrap}.wkb{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.wkb button{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit}.wkb button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}h2.sec{font-size:15px;margin:16px 0 6px}tr.off td{color:var(--mute)}";
 document.head.appendChild(css);
+css.textContent+=".ro #add,.ro #forget,.ro #discard,.ro #publish,.ro #setpw,.ro #s2 button[data-id]{display:none!important}";
+const ro=()=>document.documentElement.classList.toggle("ro",location.hash!=="#edit");ro();addEventListener("hashchange",ro);
 const pad=n=>String(n).padStart(2,"0"),ymd=(y,m,d)=>y+"-"+pad(m)+"-"+pad(d),dim=(y,m)=>new Date(Date.UTC(y,m,0)).getUTCDate();
 const wdOf=k=>{const w=new Date(k+"T00:00:00Z").getUTCDay();return w===0?7:w};
 const today=new Date().toLocaleDateString("en-CA");
