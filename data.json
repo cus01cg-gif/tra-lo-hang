@@ -439,5 +439,30 @@
     "updated": "2026-12-10",
     "cap": "BSA",
     "source": "Tin nhắn người dùng 10/12/2026"
+  },
+  {
+    "origin": "",
+    "dest": "",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-15",
+    "source": "Tin nhắn người dùng 15/12/2026",
+    "id": "mass-5y",
+    "supplier": "MASS",
+    "airline": "5Y",
+    "role": "Supplier + Customer",
+    "note": "Chưa rõ dest."
+  },
+  {
+    "origin": "",
+    "dest": "",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-15",
+    "source": "Tin nhắn người dùng 15/12/2026",
+    "id": "joyspeed-5y",
+    "supplier": "Joy Speed",
+    "airline": "5Y",
+    "note": "Chưa rõ dest."
   }
 ]
