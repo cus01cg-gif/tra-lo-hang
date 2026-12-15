@@ -4,6 +4,8 @@ css.textContent="nav{flex-wrap:wrap}.wkb{display:flex;gap:6px;flex-wrap:wrap;mar
 document.head.appendChild(css);
 css.textContent+=".ro #add,.ro #forget,.ro #discard,.ro #publish,.ro #setpw,.ro #s2 button[data-id]{display:none!important}";
 const ro=()=>document.documentElement.classList.toggle("ro",(location.hash!=="#edit"&&!localStorage.getItem("tra-lo-hang-token")));ro();addEventListener("hashchange",ro);
+css.textContent+="html:not(.ro) #editmode{display:none}";
+const em=document.createElement("button");em.id="editmode";em.type="button";em.className="btn p";em.textContent="✏️ Chỉnh sửa dữ liệu";em.onclick=()=>{location.hash="#edit";ro();tab(2)};$("add").parentNode.insertBefore(em,$("add"));
 const pad=n=>String(n).padStart(2,"0"),ymd=(y,m,d)=>y+"-"+pad(m)+"-"+pad(d),dim=(y,m)=>new Date(Date.UTC(y,m,0)).getUTCDate();
 const wdOf=k=>{const w=new Date(k+"T00:00:00Z").getUTCDay();return w===0?7:w};
 const today=new Date().toLocaleDateString("en-CA");
