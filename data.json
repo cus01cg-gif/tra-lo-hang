@@ -476,5 +476,108 @@
     "updated": "2026-12-17",
     "cap": "BSA",
     "source": "Tin nhắn người dùng 17/12/2026"
+  },
+  {
+    "supplier": "ITL",
+    "origin": "",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-17",
+    "source": "Tin nhắn người dùng 17/12/2026",
+    "id": "itl-k4",
+    "airline": "K4",
+    "dest": "ORD",
+    "cap": "Charter của DGF và Ceva",
+    "note": "Charter K4 của DGF và Ceva."
+  },
+  {
+    "supplier": "ITL",
+    "origin": "",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-17",
+    "source": "Tin nhắn người dùng 17/12/2026",
+    "id": "itl-5y",
+    "airline": "5Y",
+    "dest": "ORD",
+    "cap": "Charter của DGF và Ceva",
+    "note": "Charter 5Y của DGF và Ceva."
+  },
+  {
+    "supplier": "ITL",
+    "origin": "",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-17",
+    "source": "Tin nhắn người dùng 17/12/2026",
+    "id": "itl-7l",
+    "airline": "7L",
+    "dest": "GYD, ALA, TBS"
+  },
+  {
+    "supplier": "ITL",
+    "origin": "",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "level": "",
+    "updated": "2026-12-17",
+    "source": "Tin nhắn người dùng 17/12/2026",
+    "id": "itl-ho",
+    "airline": "HO",
+    "dest": "PVG",
+    "note": "Bay daily PVG, nhận hàng carton."
+  },
+  {
+    "supplier": "ITL",
+    "origin": "",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-17",
+    "source": "Tin nhắn người dùng 17/12/2026",
+    "id": "itl-o3",
+    "airline": "O3",
+    "dest": "China, BLR, MAA, LHE"
+  },
+  {
+    "supplier": "ITL",
+    "origin": "",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-17",
+    "source": "Tin nhắn người dùng 17/12/2026",
+    "id": "itl-5c",
+    "airline": "5C",
+    "dest": "TLV"
+  },
+  {
+    "supplier": "ITL",
+    "origin": "",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-17",
+    "source": "Tin nhắn người dùng 17/12/2026",
+    "id": "itl-ws",
+    "airline": "WS",
+    "dest": "US, CA",
+    "transit": "Transit time 8-10 ngày"
+  },
+  {
+    "supplier": "ITL",
+    "origin": "",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-17",
+    "source": "Tin nhắn người dùng 17/12/2026",
+    "id": "itl-aj",
+    "airline": "AJ",
+    "dest": "US, CA",
+    "transit": "Transit time 8-10 ngày"
   }
 ]
