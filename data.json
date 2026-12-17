@@ -464,5 +464,17 @@
     "supplier": "Joy Speed",
     "airline": "5Y",
     "note": "Chưa rõ dest."
+  },
+  {
+    "id": "pyramid-cv",
+    "supplier": "Pyramid",
+    "airline": "CV",
+    "origin": "",
+    "dest": "DFW, LAX, ORD, JFK",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-17",
+    "cap": "BSA",
+    "source": "Tin nhắn người dùng 17/12/2026"
   }
 ]
