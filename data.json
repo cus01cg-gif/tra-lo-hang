@@ -579,5 +579,39 @@
     "airline": "AJ",
     "dest": "US, CA",
     "transit": "Transit time 8-10 ngày"
+  },
+  {
+    "origin": "",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-21",
+    "source": "Tin nhắn người dùng 21/12/2026",
+    "id": "utc-sq",
+    "supplier": "UTC",
+    "airline": "SQ",
+    "dest": "CDG"
+  },
+  {
+    "origin": "",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-21",
+    "source": "Tin nhắn người dùng 21/12/2026",
+    "id": "viva-cdg",
+    "supplier": "VIVA",
+    "airline": "",
+    "dest": "CDG",
+    "note": "Chưa rõ line."
+  },
+  {
+    "origin": "",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-21",
+    "source": "Tin nhắn người dùng 21/12/2026",
+    "id": "skyplanet-2c-cdg",
+    "supplier": "Sky Planet",
+    "airline": "2C",
+    "dest": "CDG"
   }
 ]
