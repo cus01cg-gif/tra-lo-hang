@@ -613,5 +613,27 @@
     "supplier": "Sky Planet",
     "airline": "2C",
     "dest": "CDG"
+  },
+  {
+    "supplier": "VIVA",
+    "airline": "BR",
+    "origin": "",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-23",
+    "source": "Tin nhắn người dùng 23/12/2026",
+    "id": "viva-br-dfw",
+    "dest": "DFW"
+  },
+  {
+    "supplier": "VIVA",
+    "airline": "BR",
+    "origin": "",
+    "days": [],
+    "level": "",
+    "updated": "2026-12-23",
+    "source": "Tin nhắn người dùng 23/12/2026",
+    "id": "viva-br-spo",
+    "dest": "SPO"
   }
 ]
